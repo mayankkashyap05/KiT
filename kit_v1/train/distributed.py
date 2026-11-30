@@ -45,6 +45,8 @@ class Runtime:
         if cfg.precision not in ("fp32", "fp16", "bf16"):
             raise ValueError("invalid precision")
         if self.device.type == "cuda":
+            if self.device.index is None:
+                self.device = torch.device(f"cuda:{self.local_rank}")
             torch.cuda.set_device(self.device)
         if cfg.parallel == "fsdp" and self.device.type != "cuda":
             raise ValueError("FSDP requires an accelerator; use none/ddp on CPU")
