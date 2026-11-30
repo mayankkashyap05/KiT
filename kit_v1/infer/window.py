@@ -11,8 +11,8 @@ import torch
 from kit_v1.data.calendar import (MARKET_IDS, TIMESCALE_IDS, TimestampLike,
                                      TradingDays, attach_window_calendar,
                                      bars_per_day, gen_future_timestamps)
-from kit_v1.data.features import (FEATURE_NAMES, compute_features,
-                                     compute_volume_ema, ema_alpha)
+from kit_v1.data.features import (FEATURE_NAMES, features_and_ema,
+                                     ema_alpha)
 from kit_v1.data.normalize import (DEFAULT_SOFT_CLIP_C, normalize,
                                       stats_key)
 
@@ -30,6 +30,7 @@ def prepare_inference_window(
     sector_id: int = 0,
     inst_id: int = 0,
     trading_days: TradingDays = None,
+    ema_warmup_halflives: Optional[float] = None,
 ) -> Dict[str, Any]:
     """Build inputs for a single window (batch size 1).
 
@@ -37,7 +38,8 @@ def prepare_inference_window(
         source: parquet path or DataFrame with columns [datetime, open, high, low, close, volume].
         end_ts: last timestamp to use (inclusive); defaults to the last bar.
         sector_id / inst_id: embedding ids; 0 means unknown.
-        trading_days: optional trading-day table; without it only weekends are skipped.
+        trading_days: optional trading-day table; 24/7 markets never skip weekends.
+        ema_warmup_halflives: None/<=0 keeps full history (legacy behavior).
 
     If fewer than Lc bars are available, the front is padded (zeros, pad_mask=False).
 
@@ -60,6 +62,11 @@ def prepare_inference_window(
         keep = ts_all <= pd.Timestamp(end_ts)
         df = df.loc[keep]
         ts_all = ts_all[keep]
+    half_life_bars = float(half_life_days) * bars_per_day(market, timescale)
+    if ema_warmup_halflives is not None and ema_warmup_halflives > 0:
+        warmup = int(np.ceil(ema_warmup_halflives * half_life_bars))
+        df = df.iloc[-(int(Lc) + warmup):]
+        ts_all = ts_all[-len(df):]
     n_total = len(df)
     if n_total < 2:
         raise ValueError(f"history up to end_ts has only {n_total} bars, cannot build an inference window")
@@ -70,9 +77,8 @@ def prepare_inference_window(
     c = df["close"].to_numpy(dtype=np.float64)
     v = df["volume"].to_numpy(dtype=np.float64)
 
-    # features use all available history so the volume EMA is warmed up
-    half_life_bars = float(half_life_days) * bars_per_day(market, timescale)
-    feats = compute_features(o, h, l, c, v, half_life_bars=half_life_bars)
+    # features use all available history (or the explicit bounded warmup).
+    feats, ema = features_and_ema(o, h, l, c, v, half_life_bars=half_life_bars)
     cols = []
     for name in FEATURE_NAMES:
         scale = float(stats[stats_key(market, timescale, name)])
@@ -114,7 +120,6 @@ def prepare_inference_window(
     pad_mask[:n_pad] = False
 
     # EMA at the first future bar: fold in the last historical volume
-    ema = compute_volume_ema(v, half_life_bars)
     alpha = ema_alpha(half_life_bars)
     prev_ema = float((1.0 - alpha) * ema[-1] + alpha * v[-1])
 

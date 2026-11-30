@@ -93,6 +93,7 @@ def flow_sample(
     device: Optional[torch.device] = None,
     chunk_size: int = 256,
     precision: str = "fp32",
+    z_init: Optional[torch.Tensor] = None,
 ) -> torch.Tensor:
     """Sample n_paths future paths per window, in normalized feature space.
 
@@ -193,8 +194,15 @@ def flow_sample(
 
     # initial noise
     gen_device = generator.device if generator is not None else torch.device("cpu")
-    z_tgt = torch.randn(BK, Lh, F, generator=generator,
-                        device=gen_device, dtype=x_ctx_rep.dtype).to(device)
+    if z_init is None:
+        z_tgt = torch.randn(BK, Lh, F, generator=generator,
+                            device=gen_device, dtype=x_ctx_rep.dtype).to(device)
+    else:
+        if tuple(z_init.shape) not in ((BK, Lh, F), (B, K, Lh, F)):
+            raise ValueError("z_init must be [B*K,Lh,F] or [B,K,Lh,F]")
+        if not torch.isfinite(z_init).all():
+            raise ValueError("z_init must be finite")
+        z_tgt = z_init.reshape(BK, Lh, F).to(device=device, dtype=x_ctx_rep.dtype).clone()
 
     # t grid from 1 to 0
     grid = torch.linspace(1.0, 0.0, steps + 1)

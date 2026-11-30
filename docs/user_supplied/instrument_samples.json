@@ -1,0 +1,182 @@
+{
+  "AAVEUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3915
+  },
+  "ADAUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3916
+  },
+  "ALGOUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3917
+  },
+  "APTUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3918
+  },
+  "ATOMUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3919
+  },
+  "AVAXUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3920
+  },
+  "BCHUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3921
+  },
+  "BNBUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3922
+  },
+  "BTCUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3923
+  },
+  "DOGEUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3924
+  },
+  "DOTUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3925
+  },
+  "ETHUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3926
+  },
+  "FILUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3927
+  },
+  "GRAMUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3928
+  },
+  "HBARUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3929
+  },
+  "INJUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3930
+  },
+  "LINKUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3931
+  },
+  "LTCUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3932
+  },
+  "NEARUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3933
+  },
+  "OPUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3934
+  },
+  "PEPEUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3935
+  },
+  "RENDERUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3936
+  },
+  "SHIBUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3937
+  },
+  "SOLUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3938
+  },
+  "TONUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3939
+  },
+  "TRXUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3940
+  },
+  "XRPUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3941
+  },
+  "ZECUSDT": {
+    "market": "crypto",
+    "sector": 0,
+    "vocab_index": 3942
+  },
+  "A": {
+    "market": "us",
+    "sector": 0,
+    "vocab_index": 4096
+  },
+  "AAL": {
+    "market": "us",
+    "sector": 0,
+    "vocab_index": 4098
+  },
+  "AAP": {
+    "market": "us",
+    "sector": 0,
+    "vocab_index": 4099
+  },
+  "AAPL": {
+    "market": "us",
+    "sector": 0,
+    "vocab_index": 4100
+  },
+  "ABBV": {
+    "market": "us",
+    "sector": 0,
+    "vocab_index": 4101
+  },
+  "000002.SZ": {
+    "market": "ashare",
+    "sector": 0,
+    "vocab_index": 1
+  },
+  "000006.SZ": {
+    "market": "ashare",
+    "sector": 0,
+    "vocab_index": 2
+  },
+  "000007.SZ": {
+    "market": "ashare",
+    "sector": 0,
+    "vocab_index": 3
+  }
+}

@@ -23,15 +23,15 @@ We provide live candlestick forecasts from KiT on some stocks. 👉 [View live p
 
 ## 📑 Todo List
 - Train
-    - [ ] training infra
-    - [ ] training code
+    - [x] training infra (CPU/DDP verified; CUDA/FSDP validation pending)
+    - [x] Rectified Flow full/LoRA training and resume
 - Eval 
     - [x] specific stock forecasting
     - [x] inference over the validation set
     - [x] simple backtest strategy
 - Data
     - [x] 100 stocks demo data 
-    - [ ] data preparation scripts
+    - [x] data preparation and session-aware aggregation scripts
 - Model
     - [x] KiT-L: step_market_284M.pt
     - [x] KiT-L: step_market_284M_train260410.pt
@@ -372,7 +372,7 @@ Table 2. RankIC of Volatility prediction
 
 #### Requirements
 
-- A CUDA GPU for inference (6GB+ VRAM recommended)
+- CPU inference/training is supported and tiny-model tested; CUDA is needed for flash2/FSDP. Size production runs for your actual memory.
 - Python >= 3.10
 - PyTorch >= 2.4 (with CUDA support)
 
@@ -396,7 +396,7 @@ conda activate kit
 
 ```bash
 # Install PyTorch with CUDA support (adjust cuda version as needed)
-pip install torch>=2.4 --index-url https://download.pytorch.org/whl/cu118
+pip install "torch>=2.4" --index-url https://download.pytorch.org/whl/cu118
 
 # Install other requirements
 pip install -r requirements.txt
@@ -425,8 +425,17 @@ Currently, there are two versions of the KiT available. See [KiT_model](https://
 # Install huggingface-cli if not already installed
 pip install huggingface_hub
 
-# Download the model checkpoint
-huggingface-cli download Lucifer744/KiT_model --local-dir ckpt/
+# List the model repo first, then download ONLY the multi-market bundle.
+python - <<'PYTHON'
+from huggingface_hub import HfApi, snapshot_download
+files = HfApi().list_repo_files("Lucifer744/KiT_model")
+wanted = ["step_market_284M/" + name for name in
+          ("step_market_284M.pt", "instruments.json", "stats.json")]
+assert set(wanted) <= set(files), "Inspect the changed remote tree before downloading"
+snapshot_download("Lucifer744/KiT_model", local_dir="ckpt",
+                  allow_patterns=wanted,
+                  ignore_patterns=["step_market_284M_train260410/*"])
+PYTHON
 
 # Download the demo data
 huggingface-cli download Lucifer744/KiT_data_demo --local-dir data/ --repo-type dataset
@@ -434,42 +443,26 @@ huggingface-cli download Lucifer744/KiT_data_demo --local-dir data/ --repo-type 
 
 #### Using Your Own Data
 
-The demo data includes 100 stocks. If you want to use your own data instead:
+Canonical files are `<data-root>/<market>/<scale>/<symbol>.parquet` with lowercase
+`datetime,open,high,low,close,volume`. Timestamps are tz-naive nanosecond **bar
+closes**, expressed in the market's session time. Instrument metadata is a symbol
+mapping with `market` (`ashare|us|crypto|hk|futures`), integer `sector`, and integer
+`vocab_index`. Preserve every pretrained ID when fine-tuning (e.g. BTCUSDT=3923).
+The multi-market checkpoint uses **inst_vocab=8192**, unlike the older family YAML
+presets. Its checkpoint is nested at `ckpt/step_market_284M/step_market_284M.pt`.
 
-1. **Data format**: Each stock needs parquet files per timescale (1m, 5m, 15m, 30m, 1h, 2h, 1d) with columns:
-   - `date`: timestamp (datetime64[ns])
-   - `open`, `high`, `low`, `close`: prices (float64)
-   - `volume`: trading volume (float64)
-
-2. **Directory structure**:
-   ```
-   data/
-   ├── instruments.json       # List of instruments with metadata
-   ├── stats.json            # Normalization statistics
-   ├── trade_dates.csv       # Trading calendar
-   └── ashare/               # Or your market name
-       ├── 000001.SZ_1m.parquet
-       ├── 000001.SZ_5m.parquet
-       └── ...
-   ```
-
-3. **instruments.json** should contain:
-   ```json
-   {
-     "000001.SZ": {
-       "name": "xxxx",
-       "market": "SZ",
-       "sector": "xxx",
-       "list_date": "1991-04-03"
-     }
-   }
-   ```
-
-Refer to the demo data structure for the exact format requirements.
+Use `scripts/prepare_data.py` for generic exchange CSV/Parquet, timezone/bar-open
+conversion, legal-candle checks, aggregation, metadata and frozen/train-only
+stats. See [training and data CLI documentation](kit_v1/train/README.md).
 
 ### 3. Train
 
-TBD
+Full Rectified Flow training, full/LoRA fine-tuning, deterministic resume, DDP/FSDP
+wrappers and slim inference exports are implemented. See
+[kit_v1/train/README.md](kit_v1/train/README.md) for exact usage and the CPU vs
+real-checkpoint/CUDA verification boundary. Model parameter names and the inference
+loader are unchanged. Unobservable author choices and evidence provenance are
+listed in [the engineering report](docs/REVERSE_ENGINEERING_REPORT.md).
 
 ### 4. Eval
 

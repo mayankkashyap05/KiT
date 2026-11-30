@@ -316,6 +316,10 @@ class TrainConfig:
     ckpt_every: int = 1000
     out_dir: str = "runs/default"
     resume: str = ""
+    wsd_curve: str = "cosine"       # engineering choice: cosine | linear
+    dropout_mode: str = "independent"  # independent | exclusive CFG masks
+    lora_rank: int = 0              # 0 = full training; positive = adapter rank
+    lora_alpha: float = 0.0         # <=0 uses rank (unit scale)
 
 
 @dataclass

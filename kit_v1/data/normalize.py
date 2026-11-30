@@ -16,7 +16,7 @@ from typing import Dict, Union
 import numpy as np
 import pandas as pd
 
-from kit_v1.data.calendar import bars_per_day
+from kit_v1.data.calendar import bars_per_day, MARKET_IDS, TIMESCALE_IDS
 from kit_v1.data.features import FEATURE_NAMES, compute_features
 
 DEFAULT_SOFT_CLIP_C: float = 6.0
@@ -62,11 +62,14 @@ def fit_stats(
             with bars_per_day(market, timescale).
     """
     root = Path(data_root)
+    from kit_v1.data.sanitize import timestamps_naive
     cutoff = _end_of_day(train_end)
+    if cutoff.tzinfo is not None:
+        cutoff = cutoff.tz_convert("UTC").tz_localize(None)
     buckets: Dict[str, list] = {}
-    for market_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+    for market_dir in sorted(p for p in root.iterdir() if p.is_dir() and p.name in MARKET_IDS):
         market = market_dir.name
-        for ts_dir in sorted(p for p in market_dir.iterdir() if p.is_dir()):
+        for ts_dir in sorted(p for p in market_dir.iterdir() if p.is_dir() and p.name in TIMESCALE_IDS):
             timescale = ts_dir.name
             hl_bars = half_life_days * bars_per_day(market, timescale)
             for pq in sorted(ts_dir.glob("*.parquet")):
@@ -79,7 +82,8 @@ def fit_stats(
                 except Exception:
                     # fallback: read everything
                     df = pd.read_parquet(pq)
-                df = df[pd.DatetimeIndex(df["datetime"]) <= cutoff]
+                df["datetime"] = timestamps_naive(df["datetime"])
+                df = df[df["datetime"] <= cutoff]
                 if len(df) < 2:
                     continue
                 feats = compute_features(
@@ -111,7 +115,10 @@ def save_stats(stats: Dict[str, float], path: Union[str, Path]) -> None:
 def load_stats(path: Union[str, Path]) -> Dict[str, float]:
     """Read stats from a JSON file."""
     with open(path, "r", encoding="utf-8") as f:
-        return {str(k): float(v) for k, v in json.load(f).items()}
+        stats = {str(k): float(v) for k, v in json.load(f).items()}
+    if any(not np.isfinite(v) or v <= 0 for v in stats.values()):
+        raise ValueError("normalization scales must be positive and finite")
+    return stats
 
 
 def normalize(

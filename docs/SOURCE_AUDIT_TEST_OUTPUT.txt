@@ -1,0 +1,67 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/KiT/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/KiT
+plugins: anyio-4.16.0
+collecting ... collected 27 items
+
+tests/test_inspection_tool.py::test_fixture_binary_audit[False] PASSED   [  3%]
+tests/test_inspection_tool.py::test_fixture_binary_audit[True] PASSED    [  7%]
+tests/test_inspection_tool.py::test_missing_artifact_is_a_hard_error PASSED [ 11%]
+tests/test_inspection_tool.py::test_excluded_bundle_is_rejected_before_load PASSED [ 14%]
+tests/test_inspection_tool.py::test_config_diff_does_not_conflate_absent_with_null PASSED [ 18%]
+tests/test_inspection_tool.py::test_unfamiliar_metadata_is_retained_without_default_ids PASSED [ 22%]
+tests/test_inspection_tool.py::test_report_section_update_is_idempotent_and_preserves_audit PASSED [ 25%]
+tests/test_inspection_tool.py::test_ambiguous_report_markers_fail_without_overwriting PASSED [ 29%]
+tests/test_source_audit.py::test_characterize_crypto_weekend_skip[1m] PASSED [ 33%]
+tests/test_source_audit.py::test_characterize_crypto_weekend_skip[5m] PASSED [ 37%]
+tests/test_source_audit.py::test_characterize_crypto_weekend_skip[15m] PASSED [ 40%]
+tests/test_source_audit.py::test_characterize_crypto_weekend_skip[30m] PASSED [ 44%]
+tests/test_source_audit.py::test_characterize_crypto_weekend_skip[1h] PASSED [ 48%]
+tests/test_source_audit.py::test_characterize_crypto_weekend_skip[2h] PASSED [ 51%]
+tests/test_source_audit.py::test_characterize_crypto_weekend_skip[1d] PASSED [ 55%]
+tests/test_source_audit.py::test_noncrypto_weekend_baseline[ashare-2026-11-27 15:00-2026-11-30 10:30] PASSED [ 59%]
+tests/test_source_audit.py::test_noncrypto_weekend_baseline[us-2026-11-27 16:00-2026-11-30 10:30] PASSED [ 62%]
+tests/test_source_audit.py::test_characterize_vector_calendar_weekend_skip PASSED [ 66%]
+tests/test_source_audit.py::test_eval_warmup_uses_multiplication_already PASSED [ 70%]
+tests/test_source_audit.py::test_characterize_timezone_fit_failure PASSED [ 74%]
+tests/test_source_audit.py::test_characterize_missing_ohlcv_legality_guards PASSED [ 77%]
+tests/test_source_audit.py::test_characterize_duplicate_ema PASSED       [ 81%]
+tests/test_source_audit.py::test_window_shapes_and_front_padding PASSED  [ 85%]
+tests/test_source_audit.py::test_nohist_preserves_ids_and_does_not_mutate PASSED [ 88%]
+tests/test_source_audit.py::test_tiny_cpu_forward_and_sampler PASSED     [ 92%]
+tests/test_source_audit.py::test_characterize_loader_prefills_missing_weights PASSED [ 96%]
+tests/test_source_audit.py::test_original_yaml_configs_load PASSED       [100%]
+
+=============================== warnings summary ===============================
+tests/test_source_audit.py: 39 warnings
+  /home/user/KiT/kit_v1/data/calendar.py:218: Pandas4Warning: Timestamp.dayofweek is deprecated and will be removed in a future version. Use Timestamp.day_of_week instead.
+    return day.dayofweek < 5
+
+tests/test_source_audit.py::test_characterize_vector_calendar_weekend_skip
+tests/test_source_audit.py::test_characterize_duplicate_ema
+tests/test_source_audit.py::test_characterize_duplicate_ema
+tests/test_source_audit.py::test_window_shapes_and_front_padding
+tests/test_source_audit.py::test_nohist_preserves_ids_and_does_not_mutate
+tests/test_source_audit.py::test_tiny_cpu_forward_and_sampler
+  /home/user/KiT/kit_v1/data/calendar.py:263: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+    dow = idx.dayofweek.to_numpy()
+
+tests/test_source_audit.py::test_characterize_duplicate_ema
+tests/test_source_audit.py::test_characterize_duplicate_ema
+tests/test_source_audit.py::test_window_shapes_and_front_padding
+tests/test_source_audit.py::test_nohist_preserves_ids_and_does_not_mutate
+tests/test_source_audit.py::test_tiny_cpu_forward_and_sampler
+  /home/user/KiT/kit_v1/data/calendar.py:119: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+    dow = own.dayofweek.to_numpy().astype(np.int64)
+
+tests/test_source_audit.py::test_characterize_duplicate_ema
+tests/test_source_audit.py::test_characterize_duplicate_ema
+tests/test_source_audit.py::test_window_shapes_and_front_padding
+tests/test_source_audit.py::test_nohist_preserves_ids_and_does_not_mutate
+tests/test_source_audit.py::test_tiny_cpu_forward_and_sampler
+  /home/user/KiT/kit_v1/data/calendar.py:123: Pandas4Warning: DatetimeIndex.dayofyear is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_year instead.
+    phi_y = 2.0 * np.pi * (own.dayofyear.to_numpy().astype(np.float64) - 1.0) / year_len
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 27 passed, 55 warnings in 1.66s ========================

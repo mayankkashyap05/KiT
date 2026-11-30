@@ -1,0 +1,166 @@
+Final workspace audit — 2026-11-30 UTC
+
+Branch: arena/ce7143b3-kit
+
+STATUS (includes untracked directories):
+ M .gitignore
+ M README.md
+ M data/README.md
+ M eval/infer_for_eval.py
+ M eval/infer_for_pred.py
+ M kit_v1/config.py
+ M kit_v1/data/calendar.py
+ M kit_v1/data/features.py
+ M kit_v1/data/normalize.py
+ M kit_v1/infer/postprocess.py
+ M kit_v1/infer/sampler.py
+ M kit_v1/infer/window.py
+ M kit_v1/train/README.md
+ M requirements.txt
+ M scripts/README.md
+?? configs/finetune_crypto_1h.yaml
+?? configs/step_market_284m_reconstructed.yaml
+?? docs/DELIVERY_REPORT.md
+?? docs/ENGINEERING_DESIGN.md
+?? docs/REAL_CHECKPOINT_TEST_RESULTS.txt
+?? docs/REVERSE_ENGINEERING_REPORT.md
+?? docs/SOURCE_AUDIT_TEST_OUTPUT.txt
+?? docs/STATE_DICT_CONTRACT.md
+?? docs/TEST_DETAILS.txt
+?? docs/TEST_RESULTS.txt
+?? docs/WORKSPACE_AUDIT.txt
+?? docs/user_supplied/
+?? eval/cal_single_metrics.py
+?? kit_v1/data/aggregate.py
+?? kit_v1/data/dataset.py
+?? kit_v1/data/instruments.py
+?? kit_v1/data/sampler.py
+?? kit_v1/data/sanitize.py
+?? kit_v1/infer/live.py
+?? kit_v1/train/__init__.py
+?? kit_v1/train/__main__.py
+?? kit_v1/train/checkpoint.py
+?? kit_v1/train/cli.py
+?? kit_v1/train/distributed.py
+?? kit_v1/train/ema.py
+?? kit_v1/train/flow.py
+?? kit_v1/train/lora.py
+?? kit_v1/train/optim.py
+?? kit_v1/train/trainer.py
+?? pytest.ini
+?? requirements-dev.txt
+?? scripts/inspect_checkpoint.py
+?? scripts/prepare_data.py
+?? tests/
+
+TRACKED DIFF STAT (new files are inventoried separately below):
+ .gitignore                  |   5 +
+ README.md                   |  73 ++++++-------
+ data/README.md              |  11 +-
+ eval/infer_for_eval.py      |  24 +++--
+ eval/infer_for_pred.py      |  13 ++-
+ kit_v1/config.py            |   4 +
+ kit_v1/data/calendar.py     |  41 +++++---
+ kit_v1/data/features.py     |  18 +++-
+ kit_v1/data/normalize.py    |  17 +++-
+ kit_v1/infer/postprocess.py |  30 +++---
+ kit_v1/infer/sampler.py     |  12 ++-
+ kit_v1/infer/window.py      |  19 ++--
+ kit_v1/train/README.md      | 242 +++++++++++++++++++++++++++++++++++++++++++-
+ requirements.txt            |   4 +-
+ scripts/README.md           |  18 +++-
+ 15 files changed, 425 insertions(+), 106 deletions(-)
+
+TRACKED NUMSTAT:
+5	0	.gitignore
+33	40	README.md
+6	5	data/README.md
+18	6	eval/infer_for_eval.py
+11	2	eval/infer_for_pred.py
+4	0	kit_v1/config.py
+25	16	kit_v1/data/calendar.py
+15	3	kit_v1/data/features.py
+12	5	kit_v1/data/normalize.py
+15	15	kit_v1/infer/postprocess.py
+10	2	kit_v1/infer/sampler.py
+12	7	kit_v1/infer/window.py
+240	2	kit_v1/train/README.md
+3	1	requirements.txt
+16	2	scripts/README.md
+
+ALL CHANGED/UNTRACKED FILES (bytes, line count):
+    1725     85 configs/finetune_crypto_1h.yaml
+    1766     85 configs/step_market_284m_reconstructed.yaml
+    5999    104 docs/DELIVERY_REPORT.md
+     806     13 docs/ENGINEERING_DESIGN.md
+     731     13 docs/REAL_CHECKPOINT_TEST_RESULTS.txt
+   54766    858 docs/REVERSE_ENGINEERING_REPORT.md
+    4918     67 docs/SOURCE_AUDIT_TEST_OUTPUT.txt
+   11001    210 docs/STATE_DICT_CONTRACT.md
+    7459     80 docs/TEST_DETAILS.txt
+   13111    136 docs/TEST_RESULTS.txt
+       0      0 docs/WORKSPACE_AUDIT.txt
+     640     11 docs/user_supplied/README.md
+   13236    500 docs/user_supplied/audit_for_agent.json
+   29319   1286 docs/user_supplied/config_diffs.json
+    2139     90 docs/user_supplied/config_exact.json
+    3033    182 docs/user_supplied/instrument_samples.json
+    4308    107 docs/user_supplied/stats_exact.json
+    4504     87 eval/cal_single_metrics.py
+    3619     79 kit_v1/data/aggregate.py
+   10490    195 kit_v1/data/dataset.py
+    1380     29 kit_v1/data/instruments.py
+    5155    107 kit_v1/data/sampler.py
+    2721     56 kit_v1/data/sanitize.py
+    5479    102 kit_v1/infer/live.py
+     196      5 kit_v1/train/__init__.py
+      73      4 kit_v1/train/__main__.py
+    7608    161 kit_v1/train/checkpoint.py
+    1093     30 kit_v1/train/cli.py
+    4996    113 kit_v1/train/distributed.py
+    2061     48 kit_v1/train/ema.py
+    3213     68 kit_v1/train/flow.py
+    2768     69 kit_v1/train/lora.py
+    2863     67 kit_v1/train/optim.py
+   10126    184 kit_v1/train/trainer.py
+     101      3 pytest.ini
+      54      4 requirements-dev.txt
+   14160    303 scripts/inspect_checkpoint.py
+    5913    118 scripts/prepare_data.py
+     755     27 tests/conftest.py
+    3248     61 tests/test_aggregator_and_live_infer.py
+    2484     47 tests/test_checkpoint_roundtrip.py
+    3005     54 tests/test_cli_integration.py
+    2328     43 tests/test_crypto_calendar_24x7.py
+    4348    101 tests/test_dataset_window_parity.py
+    2097     41 tests/test_flow_and_cfg_dropouts.py
+    4042     94 tests/test_inspection_tool.py
+    3363     66 tests/test_lora_roundtrip.py
+    2582     53 tests/test_optim_and_distributed.py
+    3061     67 tests/test_overfit_and_resume.py
+    3790     73 tests/test_real_checkpoint_local.py
+    5931    111 tests/test_schema_and_preparation.py
+    7332    173 tests/test_source_audit.py
+     245     20 .gitignore
+   18482    571 README.md
+    1716     58 data/README.md
+   14943    311 eval/infer_for_eval.py
+   20344    374 eval/infer_for_pred.py
+   22399    533 kit_v1/config.py
+   14636    362 kit_v1/data/calendar.py
+    5171    142 kit_v1/data/features.py
+    5301    144 kit_v1/data/normalize.py
+    7053    179 kit_v1/infer/postprocess.py
+    8443    222 kit_v1/infer/sampler.py
+    6436    148 kit_v1/infer/window.py
+   11900    241 kit_v1/train/README.md
+     225      8 requirements.txt
+     764     17 scripts/README.md
+
+Frozen files: no diff in kit_v1/model, kit_v1/infer/loader.py, configs/dit_30m.yaml, configs/dit_100m.yaml, configs/dit_300m.yaml, eval/cal_metrics.py, eval/backtest.py
+git diff --check: PASS
+Staged files: none
+Changed/untracked binary files: none
+Changed/untracked files above 1 MiB: none
+Environment/cache/checkpoint paths in changed/untracked inventory: none
+Audit file records its own pre-write size; no repository state was staged or committed.

@@ -44,14 +44,14 @@ def compute_volume_ema(volume: np.ndarray, half_life_bars: float) -> np.ndarray:
     return ema
 
 
-def compute_features(
+def features_and_ema(
     open_: np.ndarray,
     high: np.ndarray,
     low: np.ndarray,
     close: np.ndarray,
     volume: np.ndarray,
     half_life_bars: float,
-) -> Dict[str, np.ndarray]:
+) -> Tuple[Dict[str, np.ndarray], np.ndarray]:
     """OHLCV -> dict of the 5 features (float64 arrays).
 
     Args:
@@ -63,10 +63,15 @@ def compute_features(
     l = np.asarray(low, dtype=np.float64)
     c = np.asarray(close, dtype=np.float64)
     vol = np.asarray(volume, dtype=np.float64)
+    from kit_v1.data.sanitize import legal_ohlcv
+    if any(a.ndim != 1 for a in (o, h, l, c, vol)):
+        raise ValueError("OHLCV arrays must be one dimensional")
     n = o.shape[0]
     if not (h.shape[0] == l.shape[0] == c.shape[0] == vol.shape[0] == n):
         raise ValueError("OHLCV 各数组长度必须一致")
 
+    if not legal_ohlcv(np.column_stack([o, h, l, c, vol])).all():
+        raise ValueError("invalid/nonfinite OHLCV; sanitize input before feature encoding")
     r_gap = np.zeros(n, dtype=np.float64)
     if n > 1:
         r_gap[1:] = np.log(o[1:] / c[:-1])
@@ -79,7 +84,14 @@ def compute_features(
     ema = compute_volume_ema(vol, half_life_bars)
     v_feat = np.log((vol + 1.0) / (ema + 1.0))
 
-    return {"r_gap": r_gap, "r_body": r_body, "r_up": r_up, "r_dn": r_dn, "v": v_feat}
+    return {"r_gap": r_gap, "r_body": r_body, "r_up": r_up, "r_dn": r_dn, "v": v_feat}, ema
+
+
+def compute_features(open_: np.ndarray, high: np.ndarray, low: np.ndarray,
+                     close: np.ndarray, volume: np.ndarray,
+                     half_life_bars: float) -> Dict[str, np.ndarray]:
+    """Encode valid OHLCV; preserves the original public transform signature."""
+    return features_and_ema(open_, high, low, close, volume, half_life_bars)[0]
 
 
 def invert_features(

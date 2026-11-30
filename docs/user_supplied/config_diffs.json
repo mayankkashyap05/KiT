@@ -1,0 +1,1286 @@
+{
+  "source_defaults_at_audit": [
+    {
+      "key": "data.Lc",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1024,
+      "reference": 1024,
+      "equal": true
+    },
+    {
+      "key": "data.Lh",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 128,
+      "reference": 128,
+      "equal": true
+    },
+    {
+      "key": "data.agg_timescales",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "1m,5m,15m,30m,1h,2h,1d",
+      "reference": "1m,5m,15m,30m,1h,2h,1d",
+      "equal": true
+    },
+    {
+      "key": "data.agg_workers",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 8,
+      "reference": 8,
+      "equal": true
+    },
+    {
+      "key": "data.cache_max_inst",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 32,
+      "reference": 256,
+      "equal": false
+    },
+    {
+      "key": "data.data_root",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "data.ema_warmup_halflives",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 12.0,
+      "reference": 12.0,
+      "equal": true
+    },
+    {
+      "key": "data.market_weights",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "data.per_inst_cap",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0,
+      "reference": 0,
+      "equal": true
+    },
+    {
+      "key": "data.raw_1m_root",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "data.scale_strides",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "1m:60,5m:48,15m:32,30m:20,1h:10,2h:10,1d:10",
+      "reference": "",
+      "equal": false
+    },
+    {
+      "key": "data.scale_windows",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "1m:1200/120/300,5m:960/96/240,15m:800/64/200,30m:640/40/160,1h:400/20/100,2h:360/20/90,1d:250/20/64",
+      "reference": "",
+      "equal": false
+    },
+    {
+      "key": "data.soft_clip_c",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 6.0,
+      "reference": 6.0,
+      "equal": true
+    },
+    {
+      "key": "data.stats_path",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "data.stride",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0,
+      "reference": 0,
+      "equal": true
+    },
+    {
+      "key": "data.stride_jitter",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.5,
+      "reference": 0.5,
+      "equal": true
+    },
+    {
+      "key": "data.synthetic",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": false,
+      "reference": false,
+      "equal": true
+    },
+    {
+      "key": "data.temperature_tau",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.9,
+      "reference": 0.5,
+      "equal": false
+    },
+    {
+      "key": "data.test_start",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "2027-01-01",
+      "reference": "2024-07-01",
+      "equal": false
+    },
+    {
+      "key": "data.timescales",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "data.train_end",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "2025-12-31",
+      "reference": "2023-12-31",
+      "equal": false
+    },
+    {
+      "key": "data.trunc_min",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 256,
+      "reference": 256,
+      "equal": true
+    },
+    {
+      "key": "data.trunc_prob",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.3,
+      "reference": 0.3,
+      "equal": true
+    },
+    {
+      "key": "data.val_end",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "2026-12-31",
+      "reference": "2024-06-30",
+      "equal": false
+    },
+    {
+      "key": "data.val_start",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "2026-01-01",
+      "reference": "2024-01-01",
+      "equal": false
+    },
+    {
+      "key": "data.val_timescales",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "1m,5m,15m,30m",
+      "reference": "",
+      "equal": false
+    },
+    {
+      "key": "data.vol_ema_half_life_days",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 5.0,
+      "reference": 5.0,
+      "equal": true
+    },
+    {
+      "key": "infer.cfg_w",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1.0,
+      "reference": 1.0,
+      "equal": true
+    },
+    {
+      "key": "infer.hist_cfg_w",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1.0,
+      "reference": 1.0,
+      "equal": true
+    },
+    {
+      "key": "infer.n_paths",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 64,
+      "reference": 64,
+      "equal": true
+    },
+    {
+      "key": "infer.solver",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "euler",
+      "reference": "euler",
+      "equal": true
+    },
+    {
+      "key": "infer.steps",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 32,
+      "reference": 32,
+      "equal": true
+    },
+    {
+      "key": "model.attn_backend",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "auto",
+      "reference": "auto",
+      "equal": true
+    },
+    {
+      "key": "model.clock_dim",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 16,
+      "reference": 16,
+      "equal": true
+    },
+    {
+      "key": "model.d_model",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1024,
+      "reference": 2048,
+      "equal": false
+    },
+    {
+      "key": "model.ffn_hidden",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 2816,
+      "reference": 5632,
+      "equal": false
+    },
+    {
+      "key": "model.in_features",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 5,
+      "reference": 5,
+      "equal": true
+    },
+    {
+      "key": "model.inst_dim",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 512,
+      "reference": 512,
+      "equal": true
+    },
+    {
+      "key": "model.inst_vocab",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 8192,
+      "reference": 32768,
+      "equal": false
+    },
+    {
+      "key": "model.market_slots",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 16,
+      "reference": 16,
+      "equal": true
+    },
+    {
+      "key": "model.n_heads",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 8,
+      "reference": 16,
+      "equal": false
+    },
+    {
+      "key": "model.n_layers",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 21,
+      "reference": 20,
+      "equal": false
+    },
+    {
+      "key": "model.n_registers",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 4,
+      "reference": 4,
+      "equal": true
+    },
+    {
+      "key": "model.qk_norm",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": true,
+      "reference": true,
+      "equal": true
+    },
+    {
+      "key": "model.rope_theta",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 10000.0,
+      "reference": 10000.0,
+      "equal": true
+    },
+    {
+      "key": "model.scale_slots",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 16,
+      "reference": 16,
+      "equal": true
+    },
+    {
+      "key": "model.sector_slots",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 64,
+      "reference": 64,
+      "equal": true
+    },
+    {
+      "key": "model.sess_hidden",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 256,
+      "reference": 256,
+      "equal": true
+    },
+    {
+      "key": "model.t_emb_dim",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 256,
+      "reference": 256,
+      "equal": true
+    },
+    {
+      "key": "model.use_activation_checkpointing",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": false,
+      "reference": false,
+      "equal": true
+    },
+    {
+      "key": "model.yday_dim",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 8,
+      "reference": 8,
+      "equal": true
+    },
+    {
+      "key": "train.allcond_dropout",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.05,
+      "reference": 0.05,
+      "equal": true
+    },
+    {
+      "key": "train.beta1",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.9,
+      "reference": 0.9,
+      "equal": true
+    },
+    {
+      "key": "train.beta2",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.95,
+      "reference": 0.95,
+      "equal": true
+    },
+    {
+      "key": "train.ckpt_every",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1000,
+      "reference": 1000,
+      "equal": true
+    },
+    {
+      "key": "train.compile",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": false,
+      "reference": false,
+      "equal": true
+    },
+    {
+      "key": "train.decay_frac",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.2,
+      "reference": 0.2,
+      "equal": true
+    },
+    {
+      "key": "train.ema_decay",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.9999,
+      "reference": 0.9999,
+      "equal": true
+    },
+    {
+      "key": "train.eps",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1e-15,
+      "reference": 1e-15,
+      "equal": true
+    },
+    {
+      "key": "train.fsdp_sharding",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "grad_op",
+      "reference": "grad_op",
+      "equal": true
+    },
+    {
+      "key": "train.global_batch",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 4096,
+      "reference": 1024,
+      "equal": false
+    },
+    {
+      "key": "train.grad_clip",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1.0,
+      "reference": 1.0,
+      "equal": true
+    },
+    {
+      "key": "train.hist_dropout",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.1,
+      "reference": 0.1,
+      "equal": true
+    },
+    {
+      "key": "train.inst_dropout",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.1,
+      "reference": 0.1,
+      "equal": true
+    },
+    {
+      "key": "train.log_every",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 10,
+      "reference": 10,
+      "equal": true
+    },
+    {
+      "key": "train.lr",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.0001,
+      "reference": 0.0002,
+      "equal": false
+    },
+    {
+      "key": "train.lr_drop_ratio",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.1,
+      "reference": 0.1,
+      "equal": true
+    },
+    {
+      "key": "train.lr_drop_step",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 49812,
+      "reference": 0,
+      "equal": false
+    },
+    {
+      "key": "train.micro_batch",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 32,
+      "reference": 8,
+      "equal": false
+    },
+    {
+      "key": "train.min_lr",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1e-05,
+      "reference": 1e-05,
+      "equal": true
+    },
+    {
+      "key": "train.out_dir",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "runs/default",
+      "equal": false
+    },
+    {
+      "key": "train.parallel",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "ddp",
+      "reference": "fsdp",
+      "equal": false
+    },
+    {
+      "key": "train.precision",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "bf16",
+      "reference": "bf16",
+      "equal": true
+    },
+    {
+      "key": "train.resume",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "train.seed",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 42,
+      "reference": 42,
+      "equal": true
+    },
+    {
+      "key": "train.total_steps",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1660400,
+      "reference": 400000,
+      "equal": false
+    },
+    {
+      "key": "train.val_batches",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 160,
+      "reference": 8,
+      "equal": false
+    },
+    {
+      "key": "train.val_every",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1000,
+      "reference": 1000,
+      "equal": true
+    },
+    {
+      "key": "train.warmup_steps",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1000,
+      "reference": 2000,
+      "equal": false
+    },
+    {
+      "key": "train.weight_decay",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.1,
+      "reference": 0.1,
+      "equal": true
+    }
+  ],
+  "dit_300m_yaml": [
+    {
+      "key": "data.Lc",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1024,
+      "reference": 1024,
+      "equal": true
+    },
+    {
+      "key": "data.Lh",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 128,
+      "reference": 128,
+      "equal": true
+    },
+    {
+      "key": "data.agg_timescales",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "1m,5m,15m,30m,1h,2h,1d",
+      "reference": "1m,5m,15m,30m,1h,2h,1d",
+      "equal": true
+    },
+    {
+      "key": "data.agg_workers",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 8,
+      "reference": 8,
+      "equal": true
+    },
+    {
+      "key": "data.cache_max_inst",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 32,
+      "reference": 64,
+      "equal": false
+    },
+    {
+      "key": "data.data_root",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "data.ema_warmup_halflives",
+      "observed_present": true,
+      "reference_present": false,
+      "observed": 12.0,
+      "reference": null,
+      "equal": false
+    },
+    {
+      "key": "data.market_weights",
+      "observed_present": true,
+      "reference_present": false,
+      "observed": "",
+      "reference": null,
+      "equal": false
+    },
+    {
+      "key": "data.per_inst_cap",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0,
+      "reference": 0,
+      "equal": true
+    },
+    {
+      "key": "data.raw_1m_root",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "data.scale_strides",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "1m:60,5m:48,15m:32,30m:20,1h:10,2h:10,1d:10",
+      "reference": "1m:60,5m:48,15m:32,30m:20,1h:10,2h:10,1d:10",
+      "equal": true
+    },
+    {
+      "key": "data.scale_windows",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "1m:1200/120/300,5m:960/96/240,15m:800/64/200,30m:640/40/160,1h:400/20/100,2h:360/20/90,1d:250/20/64",
+      "reference": "1m:1200/120/300,5m:960/96/240,15m:800/64/200,30m:640/40/160,1h:400/20/100,2h:360/20/90,1d:250/20/64",
+      "equal": true
+    },
+    {
+      "key": "data.soft_clip_c",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 6.0,
+      "reference": 6.0,
+      "equal": true
+    },
+    {
+      "key": "data.stats_path",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "data.stride",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0,
+      "reference": 0,
+      "equal": true
+    },
+    {
+      "key": "data.stride_jitter",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.5,
+      "reference": 0.5,
+      "equal": true
+    },
+    {
+      "key": "data.synthetic",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": false,
+      "reference": false,
+      "equal": true
+    },
+    {
+      "key": "data.temperature_tau",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.9,
+      "reference": 0.9,
+      "equal": true
+    },
+    {
+      "key": "data.test_start",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "2027-01-01",
+      "reference": "2024-07-01",
+      "equal": false
+    },
+    {
+      "key": "data.timescales",
+      "observed_present": true,
+      "reference_present": false,
+      "observed": "",
+      "reference": null,
+      "equal": false
+    },
+    {
+      "key": "data.train_end",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "2025-12-31",
+      "reference": "2023-12-31",
+      "equal": false
+    },
+    {
+      "key": "data.trunc_min",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 256,
+      "reference": 256,
+      "equal": true
+    },
+    {
+      "key": "data.trunc_prob",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.3,
+      "reference": 0.3,
+      "equal": true
+    },
+    {
+      "key": "data.val_end",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "2026-12-31",
+      "reference": "2024-06-30",
+      "equal": false
+    },
+    {
+      "key": "data.val_start",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "2026-01-01",
+      "reference": "2024-01-01",
+      "equal": false
+    },
+    {
+      "key": "data.val_timescales",
+      "observed_present": true,
+      "reference_present": false,
+      "observed": "1m,5m,15m,30m",
+      "reference": null,
+      "equal": false
+    },
+    {
+      "key": "data.vol_ema_half_life_days",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 5.0,
+      "reference": 5.0,
+      "equal": true
+    },
+    {
+      "key": "infer.cfg_w",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1.0,
+      "reference": 1.0,
+      "equal": true
+    },
+    {
+      "key": "infer.hist_cfg_w",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1.0,
+      "reference": 1.0,
+      "equal": true
+    },
+    {
+      "key": "infer.n_paths",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 64,
+      "reference": 64,
+      "equal": true
+    },
+    {
+      "key": "infer.solver",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "euler",
+      "reference": "euler",
+      "equal": true
+    },
+    {
+      "key": "infer.steps",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 32,
+      "reference": 32,
+      "equal": true
+    },
+    {
+      "key": "model.attn_backend",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "auto",
+      "reference": "auto",
+      "equal": true
+    },
+    {
+      "key": "model.clock_dim",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 16,
+      "reference": 16,
+      "equal": true
+    },
+    {
+      "key": "model.d_model",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1024,
+      "reference": 1024,
+      "equal": true
+    },
+    {
+      "key": "model.ffn_hidden",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 2816,
+      "reference": 2816,
+      "equal": true
+    },
+    {
+      "key": "model.in_features",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 5,
+      "reference": 5,
+      "equal": true
+    },
+    {
+      "key": "model.inst_dim",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 512,
+      "reference": 512,
+      "equal": true
+    },
+    {
+      "key": "model.inst_vocab",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 8192,
+      "reference": 4096,
+      "equal": false
+    },
+    {
+      "key": "model.market_slots",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 16,
+      "reference": 16,
+      "equal": true
+    },
+    {
+      "key": "model.n_heads",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 8,
+      "reference": 8,
+      "equal": true
+    },
+    {
+      "key": "model.n_layers",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 21,
+      "reference": 21,
+      "equal": true
+    },
+    {
+      "key": "model.n_registers",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 4,
+      "reference": 4,
+      "equal": true
+    },
+    {
+      "key": "model.qk_norm",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": true,
+      "reference": true,
+      "equal": true
+    },
+    {
+      "key": "model.rope_theta",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 10000.0,
+      "reference": 10000.0,
+      "equal": true
+    },
+    {
+      "key": "model.scale_slots",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 16,
+      "reference": 16,
+      "equal": true
+    },
+    {
+      "key": "model.sector_slots",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 64,
+      "reference": 64,
+      "equal": true
+    },
+    {
+      "key": "model.sess_hidden",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 256,
+      "reference": 256,
+      "equal": true
+    },
+    {
+      "key": "model.t_emb_dim",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 256,
+      "reference": 256,
+      "equal": true
+    },
+    {
+      "key": "model.use_activation_checkpointing",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": false,
+      "reference": false,
+      "equal": true
+    },
+    {
+      "key": "model.yday_dim",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 8,
+      "reference": 8,
+      "equal": true
+    },
+    {
+      "key": "train.allcond_dropout",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.05,
+      "reference": 0.05,
+      "equal": true
+    },
+    {
+      "key": "train.beta1",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.9,
+      "reference": 0.9,
+      "equal": true
+    },
+    {
+      "key": "train.beta2",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.95,
+      "reference": 0.95,
+      "equal": true
+    },
+    {
+      "key": "train.ckpt_every",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1000,
+      "reference": 1000,
+      "equal": true
+    },
+    {
+      "key": "train.compile",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": false,
+      "reference": false,
+      "equal": true
+    },
+    {
+      "key": "train.decay_frac",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.2,
+      "reference": 0.2,
+      "equal": true
+    },
+    {
+      "key": "train.ema_decay",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.9999,
+      "reference": 0.9999,
+      "equal": true
+    },
+    {
+      "key": "train.eps",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1e-15,
+      "reference": 1e-15,
+      "equal": true
+    },
+    {
+      "key": "train.fsdp_sharding",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "grad_op",
+      "reference": "grad_op",
+      "equal": true
+    },
+    {
+      "key": "train.global_batch",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 4096,
+      "reference": 1024,
+      "equal": false
+    },
+    {
+      "key": "train.grad_clip",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1.0,
+      "reference": 1.0,
+      "equal": true
+    },
+    {
+      "key": "train.hist_dropout",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.1,
+      "reference": 0.1,
+      "equal": true
+    },
+    {
+      "key": "train.inst_dropout",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.1,
+      "reference": 0.1,
+      "equal": true
+    },
+    {
+      "key": "train.log_every",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 10,
+      "reference": 10,
+      "equal": true
+    },
+    {
+      "key": "train.lr",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.0001,
+      "reference": 1e-05,
+      "equal": false
+    },
+    {
+      "key": "train.lr_drop_ratio",
+      "observed_present": true,
+      "reference_present": false,
+      "observed": 0.1,
+      "reference": null,
+      "equal": false
+    },
+    {
+      "key": "train.lr_drop_step",
+      "observed_present": true,
+      "reference_present": false,
+      "observed": 49812,
+      "reference": null,
+      "equal": false
+    },
+    {
+      "key": "train.micro_batch",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 32,
+      "reference": 16,
+      "equal": false
+    },
+    {
+      "key": "train.min_lr",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1e-05,
+      "reference": 1e-05,
+      "equal": true
+    },
+    {
+      "key": "train.out_dir",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "runs/default",
+      "equal": false
+    },
+    {
+      "key": "train.parallel",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "ddp",
+      "reference": "fsdp",
+      "equal": false
+    },
+    {
+      "key": "train.precision",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "bf16",
+      "reference": "bf16",
+      "equal": true
+    },
+    {
+      "key": "train.resume",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": "",
+      "reference": "",
+      "equal": true
+    },
+    {
+      "key": "train.seed",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 42,
+      "reference": 42,
+      "equal": true
+    },
+    {
+      "key": "train.total_steps",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1660400,
+      "reference": 400000,
+      "equal": false
+    },
+    {
+      "key": "train.val_batches",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 160,
+      "reference": 8,
+      "equal": false
+    },
+    {
+      "key": "train.val_every",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1000,
+      "reference": 1000,
+      "equal": true
+    },
+    {
+      "key": "train.warmup_steps",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 1000,
+      "reference": 2000,
+      "equal": false
+    },
+    {
+      "key": "train.weight_decay",
+      "observed_present": true,
+      "reference_present": true,
+      "observed": 0.1,
+      "reference": 0.1,
+      "equal": true
+    }
+  ]
+}
