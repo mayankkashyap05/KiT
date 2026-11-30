@@ -94,37 +94,37 @@
     "sector": 0,
     "vocab_index": 3933
   },
-  "OPUSDT": {
+  "POLUSDT": {
     "market": "crypto",
     "sector": 0,
     "vocab_index": 3934
   },
-  "PEPEUSDT": {
+  "SEIUSDT": {
     "market": "crypto",
     "sector": 0,
     "vocab_index": 3935
   },
-  "RENDERUSDT": {
+  "SOLUSDT": {
     "market": "crypto",
     "sector": 0,
     "vocab_index": 3936
   },
-  "SHIBUSDT": {
+  "SUIUSDT": {
     "market": "crypto",
     "sector": 0,
     "vocab_index": 3937
   },
-  "SOLUSDT": {
+  "TRXUSDT": {
     "market": "crypto",
     "sector": 0,
     "vocab_index": 3938
   },
-  "TONUSDT": {
+  "UNIUSDT": {
     "market": "crypto",
     "sector": 0,
     "vocab_index": 3939
   },
-  "TRXUSDT": {
+  "XLMUSDT": {
     "market": "crypto",
     "sector": 0,
     "vocab_index": 3940

@@ -26,21 +26,29 @@ def test_optimizer_decay_exclusions_and_wsd_drop(tiny_cfg):
 
 
 def test_two_rank_cpu_ddp_accumulation_and_collective_checkpoint(tmp_path):
+    import socket
     root=Path(__file__).resolve().parents[1]
     out=tmp_path/'ddp'
-    command=[sys.executable,'-m','torch.distributed.run','--standalone','--nproc-per-node=2',
-             '-m','kit_v1.train','--preset','tiny','--device','cpu',
-             'data.synthetic=true','data.timescales=1h','data.Lc=16','data.Lh=4','data.trunc_min=4',
-             'train.parallel=ddp','train.global_batch=4','train.micro_batch=1','train.total_steps=2',
-             'train.val_every=0','train.ckpt_every=0',f'train.out_dir={out}']
-    env=dict(os.environ,OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
-    result=subprocess.run(command,cwd=root,env=env,capture_output=True,text=True,timeout=90)
-    assert result.returncode==0,result.stdout+'\n'+result.stderr
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(('127.0.0.1', 0))
+        port = s.getsockname()[1]
+    base_cmd=[sys.executable,'-m','kit_v1.train','--preset','tiny','--device','cpu',
+              'data.synthetic=true','data.timescales=1h','data.Lc=16','data.Lh=4','data.trunc_min=4',
+              'train.parallel=ddp','train.global_batch=4','train.micro_batch=1','train.total_steps=2',
+              'train.val_every=0','train.ckpt_every=0',f'train.out_dir={out}']
+    procs=[]
+    for rank in (0, 1):
+        env=dict(os.environ,OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',USE_LIBUV='0',
+                 MASTER_ADDR='127.0.0.1',MASTER_PORT=str(port),
+                 WORLD_SIZE='2',RANK=str(rank),LOCAL_RANK=str(rank))
+        procs.append(subprocess.Popen(base_cmd,cwd=root,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True))
+    outputs=[proc.communicate(timeout=90) for proc in procs]
+    for rank, (proc, (stdout, stderr)) in enumerate(zip(procs, outputs)):
+        assert proc.returncode==0,f'rank {rank} failed:\n{stdout}\n{stderr}'
     state=torch.load(out/'latest.pt',map_location='cpu',weights_only=False)
     assert state['world_size']==2 and state['accum']==2 and state['step']==2
     assert len(state['rng'])==len(state['trainer_generator'])==2
-    print('two-rank CPU DDP:',result.stdout)
-
+    print('two-rank CPU DDP:',outputs[0][0])
 
 def test_cpu_bf16_training_and_invalid_fp16_policy(tiny_cfg):
     import pytest

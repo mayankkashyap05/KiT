@@ -26,7 +26,7 @@ def test_equity_calendar_bit_parity_with_frozen_base(market,scale):
     import subprocess
     import types
     import warnings
-    source=subprocess.check_output(['git','show','b4eaf0e78ad68864eadc10b9c629549f5368fbb2:kit_v1/data/calendar.py'],text=True)
+    source=subprocess.check_output(['git','show','b4eaf0e78ad68864eadc10b9c629549f5368fbb2:kit_v1/data/calendar.py'],text=True,encoding='utf-8')
     original=types.ModuleType('frozen_calendar')
     exec(compile(source,'<frozen-base-calendar>','exec'),original.__dict__)
     from kit_v1.data.calendar import gen_calendar

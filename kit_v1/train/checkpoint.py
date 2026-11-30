@@ -19,13 +19,16 @@ def atomic_save(payload, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
-    os.close(fd)
     try:
-        torch.save(payload, temporary)
-        with open(temporary, "rb") as stream:
+        with os.fdopen(fd, "wb") as stream:
+            fd = -1
+            torch.save(payload, stream)
+            stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, path)
     finally:
+        if fd != -1:
+            os.close(fd)
         if os.path.exists(temporary):
             os.unlink(temporary)
 
@@ -81,7 +84,8 @@ def initialize_from(path, model, ema, cfg):
     with full_parameters(model, writeback=True) as core:
         # Unlike the frozen loader, do not prefill missing checkpoint keys.
         core.load_state_dict(weights, strict=True)
-    ema.load_state_dict({"decay": cfg.train.ema_decay, "shadow": weights})
+    if ema is not None:
+        ema.load_state_dict({"decay": cfg.train.ema_decay, "shadow": weights})
     return 0
 
 

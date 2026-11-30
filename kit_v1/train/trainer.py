@@ -66,14 +66,13 @@ class Trainer:
                                  generator=torch.Generator().manual_seed(cfg.train.seed))
         self.validation = (KlineDataset(cfg, "val", seed=cfg.train.seed)
                            if cfg.train.val_every > 0 else None)
-        base = KlineDiT(cfg.model).to(rt.device)
+        base = KlineDiT(cfg.model)
         if init_from:
-            initial_ema = ModelEMA(base, cfg.train.ema_decay)
-            initialize_from(init_from, base, initial_ema, cfg)
-            del initial_ema
+            initialize_from(init_from, base, None, cfg)
         if cfg.train.lora_rank > 0:
             inject_lora(base, cfg.train.lora_rank,
                         cfg.train.lora_alpha if cfg.train.lora_alpha > 0 else None)
+        base = base.to(rt.device)
         self.ema = ModelEMA(base, cfg.train.ema_decay)
         self.model = rt.wrap(base)
         self.optimizer = build_optimizer(self.model, cfg.train)
@@ -133,6 +132,7 @@ class Trainer:
         limit = min(cfg.total_steps, stop_after) if stop_after is not None else cfg.total_steps
         iterator = iter(self.loader)
         self.model.train()
+        saved_at_step = -1
         while self.step < limit:
             self.optimizer.zero_grad(set_to_none=True)
             losses = []
@@ -156,7 +156,7 @@ class Trainer:
                 norm = self.model.clip_grad_norm_(cfg.grad_clip)
             else:
                 norm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), cfg.grad_clip,
-                                                      error_if_nonfinite=True)
+                                                      error_if_nonfinite=not rt.scaler.is_enabled())
             old_scale = rt.scaler.get_scale()
             rt.scaler.step(self.optimizer)
             rt.scaler.update()
@@ -179,6 +179,8 @@ class Trainer:
             if cfg.ckpt_every > 0 and self.step % cfg.ckpt_every == 0:
                 self.save(f"step_{self.step}.pt")
                 self.save("latest.pt")
-        self.save(f"step_{self.step}.pt")
-        self.save("latest.pt")
+                saved_at_step = self.step
+        if self.step != saved_at_step:
+            self.save(f"step_{self.step}.pt")
+            self.save("latest.pt")
         return self.history

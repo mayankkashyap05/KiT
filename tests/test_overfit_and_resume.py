@@ -47,7 +47,7 @@ def test_exact_step_10_resume_to_20(tiny_cfg):
     resumed.run()
     assert resumed.step == resumed.scheduler.step_num == 20
     for key,value in expected.items(): assert torch.equal(value,resumed.model.state_dict()[key]),key
-    for key,value in expected_ema['shadow'].items(): assert torch.equal(value,resumed.ema.shadow[key]),key
+    for key,value in expected_ema['shadow'].items(): assert torch.equal(value,resumed.ema.shadow[key].cpu()),key
     assert baseline.history[10:] == resumed.history
     loaded,cfg = load_model_and_config(str(resumed.out_dir/'latest.pt'),'tiny',0)
     item = resumed.dataset[20]

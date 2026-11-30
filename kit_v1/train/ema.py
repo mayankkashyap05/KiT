@@ -36,7 +36,7 @@ class ModelEMA:
     @contextmanager
     def average_parameters(self, model):
         with full_parameters(model, writeback=True) as core:
-            original = {k: p.detach().clone() for k, p in core.named_parameters()}
+            original = {k: p.detach().cpu().clone() for k, p in core.named_parameters()}
             with torch.no_grad():
                 for k, p in core.named_parameters():
                     p.copy_(self.shadow[k])

@@ -205,6 +205,8 @@ def load_market_trading_days(data_root: Union[str, Path],
     Tries <data_root>/<market>/trade_dates.csv, then <data_root>/trade_dates.csv,
     else returns None.
     """
+    if market in SESSION_TEMPLATES and SESSION_TEMPLATES[market][-1][1] == 1440:
+        return None
     root = Path(data_root)
     td = load_trading_days(root / str(market) / "trade_dates.csv")
     if td is None:

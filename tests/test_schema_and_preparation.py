@@ -31,7 +31,7 @@ def test_real_schema_source_model_on_meta_and_exact_config():
     samples=json.loads((ROOT/'docs/user_supplied/instrument_samples.json').read_text())
     assert samples['BTCUSDT']['vocab_index']==3923
     assert len([v for v in samples.values() if v['market']=='crypto'])==28
-    expected='AAVE ADA ALGO APT ATOM AVAX BCH BNB BTC DOGE DOT ETH FIL GRAM HBAR INJ LINK LTC NEAR OP PEPE RENDER SHIB SOL TON TRX XRP ZEC'.split()
+    expected='AAVE ADA ALGO APT ATOM AVAX BCH BNB BTC DOGE DOT ETH FIL GRAM HBAR INJ LINK LTC NEAR POL SEI SOL SUI TRX UNI XLM XRP ZEC'.split()
     assert {k:v['vocab_index'] for k,v in samples.items() if v['market']=='crypto'} == {
         name+'USDT':3915+i for i,name in enumerate(expected)}
     audit=json.loads((ROOT/'docs/user_supplied/audit_for_agent.json').read_text())
