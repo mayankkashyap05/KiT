@@ -1,6 +1,8 @@
 torch>=2.4
 numpy
-pandas
+pandas>=2.0
 pyarrow
 matplotlib   # plots written by eval/infer_for_pred.py and eval/backtest.py
 akshare      # only to download CSI500 for eval/backtest.py (optional)
+
+pyyaml>=6.0  # typed YAML configuration

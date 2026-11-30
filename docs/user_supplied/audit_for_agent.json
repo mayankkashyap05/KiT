@@ -1,0 +1,500 @@
+{
+  "remote_files": [
+    ".gitattributes",
+    "README.md",
+    "config.json",
+    "step_market_284M/instruments.json",
+    "step_market_284M/stats.json",
+    "step_market_284M/step_market_284M.pt",
+    "step_market_284M_train260410/instruments.json",
+    "step_market_284M_train260410/stats.json",
+    "step_market_284M_train260410/step_market_284M_train260410.pt"
+  ],
+  "artifacts": {
+    "step_market_284M.pt": {
+      "bytes": 1143213918,
+      "sha256": "7637d62c76ab9cce78de04a439f952b25c2a427cd46d4292d4ad9511633ed0b7"
+    },
+    "instruments.json": {
+      "bytes": 410391,
+      "sha256": "c7c6a424d5e5ea918e726685aefb042d13accaa0405e7979344f833c88a7a329"
+    },
+    "stats.json": {
+      "bytes": 4308,
+      "sha256": "84fb30b65003929af626b613afe8b0be954de9a7daeb40d59b001410ed4d2973"
+    }
+  },
+  "top_level_keys": [
+    "step",
+    "config",
+    "ema",
+    "world_size",
+    "accum",
+    "global_batch",
+    "slim"
+  ],
+  "top_level_types": {
+    "step": "int",
+    "config": "dict",
+    "ema": "dict",
+    "world_size": "int",
+    "accum": "int",
+    "global_batch": "int",
+    "slim": "dict"
+  },
+  "step": 50000,
+  "other_scalar_fields": {
+    "world_size": 128,
+    "accum": 1,
+    "global_batch": 4096
+  },
+  "ema_format": {
+    "format": "mapping_with_shadow",
+    "ema_top_keys": [
+      "decay",
+      "shadow"
+    ],
+    "ema_non_tensor_fields": {
+      "decay": 0.9999
+    }
+  },
+  "config_exact": {
+    "model": {
+      "d_model": 1024,
+      "n_layers": 21,
+      "n_heads": 8,
+      "ffn_hidden": 2816,
+      "in_features": 5,
+      "rope_theta": 10000.0,
+      "n_registers": 4,
+      "inst_vocab": 8192,
+      "inst_dim": 512,
+      "market_slots": 16,
+      "sector_slots": 64,
+      "scale_slots": 16,
+      "t_emb_dim": 256,
+      "clock_dim": 16,
+      "sess_hidden": 256,
+      "yday_dim": 8,
+      "qk_norm": true,
+      "attn_backend": "auto",
+      "use_activation_checkpointing": false
+    },
+    "data": {
+      "data_root": "",
+      "stats_path": "",
+      "Lc": 1024,
+      "Lh": 128,
+      "trunc_prob": 0.3,
+      "trunc_min": 256,
+      "timescales": "",
+      "val_timescales": "1m,5m,15m,30m",
+      "scale_windows": "1m:1200/120/300,5m:960/96/240,15m:800/64/200,30m:640/40/160,1h:400/20/100,2h:360/20/90,1d:250/20/64",
+      "stride": 0,
+      "scale_strides": "1m:60,5m:48,15m:32,30m:20,1h:10,2h:10,1d:10",
+      "stride_jitter": 0.5,
+      "soft_clip_c": 6.0,
+      "vol_ema_half_life_days": 5.0,
+      "temperature_tau": 0.9,
+      "per_inst_cap": 0,
+      "market_weights": "",
+      "train_end": "2025-12-31",
+      "val_start": "2026-01-01",
+      "val_end": "2026-12-31",
+      "test_start": "2027-01-01",
+      "synthetic": false,
+      "cache_max_inst": 32,
+      "ema_warmup_halflives": 12.0,
+      "raw_1m_root": "",
+      "agg_timescales": "1m,5m,15m,30m,1h,2h,1d",
+      "agg_workers": 8
+    },
+    "train": {
+      "global_batch": 4096,
+      "micro_batch": 32,
+      "lr": 0.0001,
+      "warmup_steps": 1000,
+      "total_steps": 1660400,
+      "decay_frac": 0.2,
+      "min_lr": 1e-05,
+      "lr_drop_step": 49812,
+      "lr_drop_ratio": 0.1,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "eps": 1e-15,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "ema_decay": 0.9999,
+      "precision": "bf16",
+      "parallel": "ddp",
+      "fsdp_sharding": "grad_op",
+      "inst_dropout": 0.1,
+      "allcond_dropout": 0.05,
+      "hist_dropout": 0.1,
+      "compile": false,
+      "seed": 42,
+      "log_every": 10,
+      "val_every": 1000,
+      "val_batches": 160,
+      "ckpt_every": 1000,
+      "out_dir": "",
+      "resume": ""
+    },
+    "infer": {
+      "steps": 32,
+      "solver": "euler",
+      "n_paths": 64,
+      "cfg_w": 1.0,
+      "hist_cfg_w": 1.0
+    }
+  },
+  "source_parameter_count": 285789189,
+  "model_audit": null,
+  "ema_audit": {
+    "tensor_count": 201,
+    "total_numel": 285789189,
+    "dtype_counts": {
+      "torch.float32": 201
+    },
+    "cache_keys": [],
+    "missing_vs_source": [],
+    "unexpected_vs_source": [],
+    "shape_mismatches_vs_source": {}
+  },
+  "model_minus_ema": null,
+  "ema_minus_model": null,
+  "unmodified_loader": {
+    "success": true,
+    "param_count": 285789189
+  },
+  "instruments_summary": {
+    "total": 4830,
+    "entry_key_sets": {
+      "[\"market\", \"sector\", \"vocab_index\"]": 4830
+    },
+    "market_counts": {
+      "ashare": 3914,
+      "us": 888,
+      "crypto": 28
+    },
+    "sector_types": {
+      "int": 4830
+    },
+    "sector_range": [
+      0,
+      0
+    ],
+    "vocab_index_types": {
+      "int": 4830
+    },
+    "vocab_index_range": [
+      1,
+      4986
+    ],
+    "all_crypto_instruments": {
+      "AAVEUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3915
+      },
+      "ADAUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3916
+      },
+      "ALGOUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3917
+      },
+      "APTUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3918
+      },
+      "ATOMUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3919
+      },
+      "AVAXUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3920
+      },
+      "BCHUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3921
+      },
+      "BNBUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3922
+      },
+      "BTCUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3923
+      },
+      "DOGEUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3924
+      },
+      "DOTUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3925
+      },
+      "ETHUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3926
+      },
+      "FILUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3927
+      },
+      "GRAMUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3928
+      },
+      "HBARUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3929
+      },
+      "INJUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3930
+      },
+      "LINKUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3931
+      },
+      "LTCUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3932
+      },
+      "NEARUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3933
+      },
+      "OPUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3934
+      },
+      "PEPEUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3935
+      },
+      "RENDERUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3936
+      },
+      "SHIBUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3937
+      },
+      "SOLUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3938
+      },
+      "TONUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3939
+      },
+      "TRXUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3940
+      },
+      "XRPUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3941
+      },
+      "ZECUSDT": {
+        "market": "crypto",
+        "sector": 0,
+        "vocab_index": 3942
+      }
+    },
+    "us_sample_5": {
+      "A": {
+        "market": "us",
+        "sector": 0,
+        "vocab_index": 4096
+      },
+      "AAL": {
+        "market": "us",
+        "sector": 0,
+        "vocab_index": 4098
+      },
+      "AAP": {
+        "market": "us",
+        "sector": 0,
+        "vocab_index": 4099
+      },
+      "AAPL": {
+        "market": "us",
+        "sector": 0,
+        "vocab_index": 4100
+      },
+      "ABBV": {
+        "market": "us",
+        "sector": 0,
+        "vocab_index": 4101
+      }
+    },
+    "ashare_sample_3": {
+      "000002.SZ": {
+        "market": "ashare",
+        "sector": 0,
+        "vocab_index": 1
+      },
+      "000006.SZ": {
+        "market": "ashare",
+        "sector": 0,
+        "vocab_index": 2
+      },
+      "000007.SZ": {
+        "market": "ashare",
+        "sector": 0,
+        "vocab_index": 3
+      }
+    }
+  },
+  "stats_total_entries": 105,
+  "stats_exact": {
+    "ashare|15m|r_body": 0.0037773232128490387,
+    "ashare|15m|r_dn": 0.0019393514050048651,
+    "ashare|15m|r_gap": 0.003482329771714735,
+    "ashare|15m|r_up": 0.0019342911307294736,
+    "ashare|15m|v": 0.7485710723746227,
+    "ashare|1d|r_body": 0.019135713641940947,
+    "ashare|1d|r_dn": 0.006487723375153181,
+    "ashare|1d|r_gap": 0.0054406570314846,
+    "ashare|1d|r_up": 0.007491651249278667,
+    "ashare|1d|v": 0.41849463926633895,
+    "ashare|1h|r_body": 0.007742108124545422,
+    "ashare|1h|r_dn": 0.0031219327514919568,
+    "ashare|1h|r_gap": 0.0005106367858690625,
+    "ashare|1h|r_up": 0.0034294778314120883,
+    "ashare|1h|v": 0.6109971368191595,
+    "ashare|1m|r_body": 0.00083646489208005,
+    "ashare|1m|r_dn": 0.0008210604377449471,
+    "ashare|1m|r_gap": 0.00138250978165777,
+    "ashare|1m|r_up": 0.0008103470670500785,
+    "ashare|1m|v": 1.2772096641037516,
+    "ashare|2h|r_body": 0.011896541635182802,
+    "ashare|2h|r_dn": 0.004507389049586095,
+    "ashare|2h|r_gap": 0.0015779592179038992,
+    "ashare|2h|r_up": 0.004978044091317224,
+    "ashare|2h|v": 0.4831551808699055,
+    "ashare|30m|r_body": 0.005281821123909282,
+    "ashare|30m|r_dn": 0.002439172305073014,
+    "ashare|30m|r_gap": 0.004806835110591831,
+    "ashare|30m|r_up": 0.0028039091113660993,
+    "ashare|30m|v": 0.685340201639828,
+    "ashare|5m|r_body": 0.002347797672871808,
+    "ashare|5m|r_dn": 0.0006638164120247471,
+    "ashare|5m|r_gap": 0.002197280922361103,
+    "ashare|5m|r_up": 0.0006422665418521278,
+    "ashare|5m|v": 0.8804898983540835,
+    "crypto|15m|r_body": 0.00342363741097134,
+    "crypto|15m|r_dn": 0.0013314147495460409,
+    "crypto|15m|r_gap": 0.0001142702994900533,
+    "crypto|15m|r_up": 0.0012724619310264685,
+    "crypto|15m|v": 0.8065060301838275,
+    "crypto|1d|r_body": 0.03720161332672576,
+    "crypto|1d|r_dn": 0.013887124237762059,
+    "crypto|1d|r_gap": 0.0001388982575496491,
+    "crypto|1d|r_up": 0.012601478175399163,
+    "crypto|1d|v": 0.47699275669226415,
+    "crypto|1h|r_body": 0.00674817266805285,
+    "crypto|1h|r_dn": 0.002688876551942821,
+    "crypto|1h|r_gap": 0.00012138529563012627,
+    "crypto|1h|r_up": 0.002516794116903194,
+    "crypto|1h|v": 0.6997992832380915,
+    "crypto|1m|r_body": 0.0007811380581118583,
+    "crypto|1m|r_dn": 0.00013421445715955924,
+    "crypto|1m|r_gap": 8.260300305796444e-05,
+    "crypto|1m|r_up": 9.42081016997282e-05,
+    "crypto|1m|v": 1.271263724551126,
+    "crypto|2h|r_body": 0.009491582292143343,
+    "crypto|2h|r_dn": 0.0038917581534078554,
+    "crypto|2h|r_gap": 0.00012389587605928873,
+    "crypto|2h|r_up": 0.003598799203587219,
+    "crypto|2h|v": 0.6540630765658918,
+    "crypto|30m|r_body": 0.0048183337826898315,
+    "crypto|30m|r_dn": 0.0018770525093989902,
+    "crypto|30m|r_gap": 0.00011739182079848399,
+    "crypto|30m|r_up": 0.0017716148886922675,
+    "crypto|30m|v": 0.7491588655128244,
+    "crypto|5m|r_body": 0.00193930701293858,
+    "crypto|5m|r_dn": 0.0008443854048838017,
+    "crypto|5m|r_gap": 0.00010903474908373424,
+    "crypto|5m|r_up": 0.0008014828192185706,
+    "crypto|5m|v": 0.9319772511484614,
+    "us|15m|r_body": 0.0023629311709689525,
+    "us|15m|r_dn": 0.0008890768444460574,
+    "us|15m|r_gap": 0.00024621772040302143,
+    "us|15m|r_up": 0.0008771407449291351,
+    "us|15m|v": 0.6503893378112732,
+    "us|1d|r_body": 0.014818040849441334,
+    "us|1d|r_dn": 0.005259833714575239,
+    "us|1d|r_gap": 0.007004762817907816,
+    "us|1d|r_up": 0.004960582247501913,
+    "us|1d|v": 0.34646288014199533,
+    "us|1h|r_body": 0.004586152479744706,
+    "us|1h|r_dn": 0.0016398153524403642,
+    "us|1h|r_gap": 0.00029224350434652,
+    "us|1h|r_up": 0.0015861746599661766,
+    "us|1h|v": 0.6072748073422372,
+    "us|1m|r_body": 0.0003761035027780035,
+    "us|1m|r_dn": 0.0003708404152328105,
+    "us|1m|r_gap": 0.00020308198100372604,
+    "us|1m|r_up": 0.0003683680721017978,
+    "us|1m|v": 1.0206608101108519,
+    "us|2h|r_body": 0.005777978919238529,
+    "us|2h|r_dn": 0.0021402482106807714,
+    "us|2h|r_gap": 0.0003507037272414194,
+    "us|2h|r_up": 0.002054591082385544,
+    "us|2h|v": 0.4947966726956502,
+    "us|30m|r_body": 0.003380261859063718,
+    "us|30m|r_dn": 0.0012072360026463324,
+    "us|30m|r_gap": 0.0002688060926593654,
+    "us|30m|r_up": 0.0011660899786544864,
+    "us|30m|v": 0.627635679511568,
+    "us|5m|r_body": 0.0013394971548116163,
+    "us|5m|r_dn": 0.0003932452169291192,
+    "us|5m|r_gap": 0.00023138509606073748,
+    "us|5m|r_up": 0.00038695028276535584,
+    "us|5m|v": 0.7313914828135792
+  },
+  "slim_exact": {
+    "kind": "inference_only_ema",
+    "dropped": [
+      "model",
+      "optimizer",
+      "scheduler",
+      "rng",
+      "trainer_generator"
+    ],
+    "at": "2026-08-26 16:57:39"
+  }
+}

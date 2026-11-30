@@ -81,7 +81,8 @@ def run_anchor(model, frames, instruments, codes, scale, anchor, Lc, Lh, stats, 
                tdays, val_hi, k_paths, steps, chunk, seed, device):
     from kit_v1.infer import denormalize_paths, flow_sample, prepare_inference_window
 
-    end = pd.Timestamp(anchor) + pd.Timedelta(hours=15)
+    from kit_v1.data.calendar import SESSION_TEMPLATES
+    end = pd.Timestamp(anchor) + pd.Timedelta(minutes=SESSION_TEMPLATES[MARKET][-1][1])
     hi = pd.Timestamp(val_hi).normalize()
     wins = []
     for code in codes:
@@ -98,10 +99,15 @@ def run_anchor(model, frames, instruments, codes, scale, anchor, Lc, Lh, stats, 
         except ValueError:
             continue
         ctx_last = pd.Timestamp(win["ctx_timestamps"][-1])
-        if ctx_last.normalize() != pd.Timestamp(anchor):
+        if (ctx_last - pd.Timedelta(1, "ns") if MARKET == "crypto" else ctx_last).normalize() != pd.Timestamp(anchor):
             continue                        # no bars on the anchor day (e.g. suspended)
         fut = df.loc[pd.DatetimeIndex(df["datetime"]) > ctx_last].head(Lh)
-        if len(fut) < Lh or pd.Timestamp(fut["datetime"].iloc[-1]).normalize() > hi:
+        if len(fut) < Lh:
+            continue
+        future_day = pd.Timestamp(fut["datetime"].iloc[-1])
+        if MARKET == "crypto":
+            future_day -= pd.Timedelta(1, "ns")
+        if future_day.normalize() > hi:
             continue
         prev_close = float(win["prev_close"])
         closes = fut["close"].to_numpy(dtype=np.float64)
@@ -166,6 +172,7 @@ def main() -> None:
         pass
 
     ap = argparse.ArgumentParser(description="KiT inference: all anchors in the val window, saving per-anchor results")
+    ap.add_argument("--market", choices=("ashare", "us", "crypto", "hk", "futures"), default="ashare")
     ap.add_argument("--data-root", type=Path, default=ROOT / "data")
     ap.add_argument("--ckpt", type=Path, default=ROOT / "ckpt" / "step_market_284M.pt")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "infer_for_eval")
@@ -185,6 +192,8 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
+    global MARKET
+    MARKET = args.market
 
     from kit_v1.data.calendar import bars_per_day, load_trading_days
     from kit_v1.data.normalize import load_stats
@@ -198,7 +207,7 @@ def main() -> None:
     data_root = args.data_root
     instruments = json.loads((data_root / "instruments.json").read_text(encoding="utf-8"))
     codes = [c for c in sorted(instruments)
-             if (data_root / MARKET / "1d" / f"{c}.parquet").is_file()]
+             if (data_root / MARKET / ("1d" if MARKET == "ashare" else scales[0]) / f"{c}.parquet").is_file()]
     if args.max_inst > 0:
         codes = codes[: args.max_inst]
     if not codes:
@@ -212,8 +221,11 @@ def main() -> None:
     model, cfg = load_model_and_config(str(args.ckpt), "tiny", args.seed)
     model.to(device).eval()
     stats = load_stats(data_root / "stats.json")
-    tdays = load_trading_days(data_root / "trade_dates.csv")
-    if tdays is None:
+    from kit_v1.data.calendar import load_market_trading_days
+    tdays = load_market_trading_days(data_root, MARKET)
+    if tdays is None and MARKET == "crypto":
+        tdays = pd.date_range(args.val_lo, args.val_hi, freq="D").to_numpy().astype("datetime64[D]")
+    if tdays is None and MARKET != "crypto":
         raise SystemExit(f"missing trading-day table: {data_root / 'trade_dates.csv'}")
 
     if args.chunk <= 0:

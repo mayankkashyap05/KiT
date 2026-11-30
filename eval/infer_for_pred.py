@@ -216,6 +216,8 @@ def main() -> None:
                "--case 300750.SZ,30m,\"2026-03-10 11:30\" (repeatable; if omitted, the seven built-in cases are run)")
     ap.add_argument("--case", action="append", default=None, metavar="code,scale,anchor",
                     help="position to predict, repeatable. anchor = end of the history window; a date alone means that day's close")
+    ap.add_argument("--live", action="store_true", help="forecast without requiring future observations; writes NPZ, no comparison plot")
+    ap.add_argument("--market", choices=("ashare", "us", "crypto", "hk", "futures"), default="ashare")
     ap.add_argument("--data-root", type=Path, default=ROOT / "data")
     ap.add_argument("--ckpt", type=Path, default=ROOT / "ckpt" / "step_market_284M.pt")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "infer_for_pred")
@@ -236,7 +238,13 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0, help="random seed; case i uses seed+i")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
+    global MARKET
+    MARKET = args.market
 
+    if args.live:
+        from kit_v1.infer.live import run_eval_live
+        run_eval_live(args)
+        return
     cases = [parse_case(c) for c in (args.case or DEFAULT_CASES)]
     ctx_req = parse_len_table(args.ctx_len, "--ctx-len")
     pred_req = parse_len_table(args.pred_len, "--pred-len")
@@ -257,8 +265,9 @@ def main() -> None:
     data_root = args.data_root
     instruments = json.loads((data_root / "instruments.json").read_text(encoding="utf-8"))
     stats = load_stats(data_root / "stats.json")
-    tdays = load_trading_days(data_root / "trade_dates.csv")
-    if tdays is None:
+    from kit_v1.data.calendar import load_market_trading_days
+    tdays = load_market_trading_days(data_root, MARKET)
+    if tdays is None and MARKET != "crypto":
         raise SystemExit(f"missing trading-day table: {data_root / 'trade_dates.csv'}")
 
     model, cfg = load_model_and_config(str(args.ckpt), "tiny", args.seed)

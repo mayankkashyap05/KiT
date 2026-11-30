@@ -8,7 +8,7 @@ Conventions:
   calendar day: dow/month/yday use ts - 1ns, while clock uses the real close time.
 - An optional trading_days table (ascending datetime64[D], see load_trading_days)
   makes holidays count as closed days like weekends. Without it, or beyond its
-  last date, only Saturdays and Sundays are skipped.
+  last date, 24/7 markets remain active every day; other markets skip weekends.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 TimestampLike = Union[str, pd.Timestamp, np.datetime64]
-TradingDays = Optional[np.ndarray]   # ascending datetime64[D]; None = skip weekends only
+TradingDays = Optional[np.ndarray]   # ascending datetime64[D]; None = market-specific fallback
 
 # ID tables (slot 0 reserved for [UNK]/[NULL])
 MARKET_IDS: Dict[str, int] = {"ashare": 1, "hk": 2, "us": 3, "futures": 4, "crypto": 5}
@@ -113,14 +113,14 @@ def gen_calendar(
               phi_y = 2*pi*(dayofyear-1)/year_length
     For 1d scales sess is fixed at 0.5/0.5 and clock uses the market close minute.
     """
-    idx = pd.DatetimeIndex(timestamps)
+    idx = pd.DatetimeIndex(timestamps).as_unit("ns")
     n = len(idx)
     own = _owning_days(idx, market)
-    dow = own.dayofweek.to_numpy().astype(np.int64)
+    dow = own.day_of_week.to_numpy().astype(np.int64)
     month = (own.month.to_numpy() - 1).astype(np.int64)
     # Phase uses the real year length; sin/cos are computed on unique phases only.
     year_len = np.where(np.asarray(own.is_leap_year), 366.0, 365.0)
-    phi_y = 2.0 * np.pi * (own.dayofyear.to_numpy().astype(np.float64) - 1.0) / year_len
+    phi_y = 2.0 * np.pi * (own.day_of_year.to_numpy().astype(np.float64) - 1.0) / year_len
     ky = np.arange(1, 5, dtype=np.float64)
     uq_y, inv_y = np.unique(phi_y, return_inverse=True)
     ang_y = uq_y[:, None] * ky[None, :]
@@ -212,13 +212,15 @@ def load_market_trading_days(data_root: Union[str, Path],
     return td
 
 
-def _is_trading_day(day: pd.Timestamp, trading_days: TradingDays) -> bool:
-    """Whether day is a trading day (weekday check if no table or beyond its end)."""
-    if trading_days is None:
-        return day.dayofweek < 5
+def _is_trading_day(day: pd.Timestamp, trading_days: TradingDays,
+                    market: str = "ashare") -> bool:
+    """Table membership, then all days for 24/7 markets, weekdays otherwise."""
+    continuous = SESSION_TEMPLATES[market][-1][1] == 1440
+    if trading_days is None or len(trading_days) == 0:
+        return continuous or day.day_of_week < 5
     d64 = np.datetime64(day.date())
     if d64 > trading_days[-1]:
-        return day.dayofweek < 5
+        return continuous or day.day_of_week < 5
     i = int(np.searchsorted(trading_days, d64))
     return i < len(trading_days) and trading_days[i] == d64
 
@@ -233,14 +235,14 @@ def gen_future_timestamps(
     """Close timestamps of the next n bars after last_ts.
 
     Holidays are skipped if trading_days is given; otherwise only Saturdays and
-    Sundays (so 24/7 markets are treated as weekday-only here).
+    Sundays for non-24/7 markets. Crypto continues through weekends.
     """
     ts = pd.Timestamp(last_ts)
     grid = _daily_grid_minutes(market, timescale)
     out: List[pd.Timestamp] = []
     day = ts.normalize()
     while len(out) < n:
-        if _is_trading_day(day, trading_days):
+        if _is_trading_day(day, trading_days, market):
             for m in grid:
                 cand = day + pd.Timedelta(minutes=m)
                 if cand > ts:
@@ -257,25 +259,32 @@ def _expected_next_ns(idx: pd.DatetimeIndex, market: str, timescale: str,
 
     Matches gen_future_timestamps(ts, 1, ...)[0].
     """
+    idx = idx.as_unit("ns")
+    continuous = SESSION_TEMPLATES[market][-1][1] == 1440
+    if trading_days is not None and len(trading_days) == 0:
+        trading_days = None
     grid_sec = np.asarray(_daily_grid_minutes(market, timescale), dtype=np.int64) * 60
     day_ns = idx.normalize().asi8
     sec = (idx.asi8 - day_ns) // 1_000_000_000
-    dow = idx.dayofweek.to_numpy()
+    dow = idx.day_of_week.to_numpy()
     # first grid point strictly after the current time
     pos = np.searchsorted(grid_sec, sec, side="right")
     has_more = pos < len(grid_sec)
     # weekend-only fallback: Fri +3, Sat +2, Sun +1, otherwise +1
     shift = np.where(dow >= 5, 7 - dow, np.where(dow == 4, 3, 1)).astype(np.int64)
+    if continuous:
+        shift = np.ones_like(shift)
+    active = np.ones(len(idx), dtype=bool) if continuous else dow < 5
     fallback_day = day_ns + shift * 86_400_000_000_000
     if trading_days is None:
-        same_day = (dow < 5) & has_more
+        same_day = active & has_more
         exp_day = np.where(same_day, day_ns, fallback_day)
     else:
         td_ns = trading_days.astype("datetime64[ns]").astype(np.int64)
         beyond = day_ns > td_ns[-1]
         li = np.searchsorted(td_ns, day_ns, side="left")
         is_td = (li < len(td_ns)) & (td_ns[np.minimum(li, len(td_ns) - 1)] == day_ns)
-        same_day = np.where(beyond, dow < 5, is_td) & has_more
+        same_day = np.where(beyond, active, is_td) & has_more
         # next trading day strictly after today; fall back past the table end
         ri = np.searchsorted(td_ns, day_ns, side="right")
         next_td = td_ns[np.minimum(ri, len(td_ns) - 1)]
@@ -302,7 +311,7 @@ def detect_events(
       from the calendar (overnight, lunch, weekends and holidays are not gaps).
     - 0: otherwise.
     """
-    idx = pd.DatetimeIndex(timestamps)
+    idx = pd.DatetimeIndex(timestamps).as_unit("ns")
     n = len(idx)
     ev = np.zeros(n, dtype=np.int64)
     if n == 0:

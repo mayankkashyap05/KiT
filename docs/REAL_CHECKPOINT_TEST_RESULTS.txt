@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/KiT/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/KiT
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 126 items / 123 deselected / 3 selected
+
+tests/test_real_checkpoint_local.py::test_real_zero_step_training_roundtrip_exact_sample SKIPPED [ 33%]
+tests/test_real_checkpoint_local.py::test_real_pretrained_loss_finite_and_bounded[crypto] SKIPPED [ 66%]
+tests/test_real_checkpoint_local.py::test_real_pretrained_loss_finite_and_bounded[ashare] SKIPPED [100%]
+
+====================== 3 skipped, 123 deselected in 0.53s ======================

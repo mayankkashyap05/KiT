@@ -6,7 +6,7 @@ from typing import Dict, Mapping, Optional, Union
 import numpy as np
 import torch
 
-from kit_v1.data.features import FEATURE_NAMES, invert_features
+from kit_v1.data.features import FEATURE_NAMES, invert_features, ema_alpha
 from kit_v1.data.normalize import DEFAULT_SOFT_CLIP_C, denormalize, stats_key
 
 # quantile bands
@@ -58,20 +58,20 @@ def paths_to_ohlcv(
     K, Lh, _ = arr.shape
     out = {k: np.empty((K, Lh), dtype=np.float64)
            for k in ("open", "high", "low", "close", "volume")}
-    for k in range(K):
-        p = arr[k]
-        ohlcv = invert_features(
-            r_gap=p[:, 0],
-            r_body=p[:, 1],
-            r_up=np.maximum(p[:, 2], 0.0),   # keeps H >= max(O,C)
-            r_dn=np.maximum(p[:, 3], 0.0),   # keeps L <= min(O,C)
-            v=p[:, 4],
-            prev_close=float(prev_close),
-            prev_ema=float(prev_ema),
-            half_life_bars=float(half_life_bars),
-        )
-        for name in out:
-            out[name][k] = ohlcv[name]
+    alpha = ema_alpha(half_life_bars)
+    previous = np.full(K, float(prev_close))
+    ema = np.full(K, float(prev_ema))
+    for t in range(Lh):
+        o = previous * np.exp(arr[:, t, 0])
+        c = o * np.exp(arr[:, t, 1])
+        out["open"][:, t] = o
+        out["close"][:, t] = c
+        out["high"][:, t] = np.maximum(o, c) * np.exp(np.maximum(arr[:, t, 2], 0.))
+        out["low"][:, t] = np.minimum(o, c) * np.exp(-np.maximum(arr[:, t, 3], 0.))
+        v = np.maximum((ema + 1.) * np.exp(arr[:, t, 4]) - 1., 0.)
+        out["volume"][:, t] = v
+        ema = (1. - alpha) * ema + alpha * v
+        previous = c
     return out
 
 

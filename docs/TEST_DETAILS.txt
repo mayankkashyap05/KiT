@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/KiT/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/KiT
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/test_overfit_and_resume.py::test_fixed_objective_overfit_monitored_every_25_updates fixed objective, monitored steps 0/25/50/75/100: [1.0507105588912964, 0.012421751394867897, 0.000709814892616123, 4.300055661587976e-05, 2.4105715965561103e-06]
+PASSED
+tests/test_optim_and_distributed.py::test_two_rank_cpu_ddp_accumulation_and_collective_checkpoint two-rank CPU DDP: step=1 loss=0.8596830 features=[1.0543843507766724, 0.6964254379272461, 0.9109848737716675, 0.8566222190856934, 0.7799979448318481] lr=4e-05 grad_norm=2.9271
+step=2 loss=1.2986738 features=[1.54729163646698, 1.4073362350463867, 1.2985873222351074, 1.722629427909851, 0.517524242401123] lr=6e-05 grad_norm=3.337
+
+PASSED
+tests/test_cli_integration.py::test_prepare_scratch_full_lora_and_live_cli $ python scripts/prepare_data.py --input /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/candles.csv --data-root /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/data --market crypto --symbol BTCUSDT --source-scale 1h --timestamp-column timestamps --base-instruments /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/fixture_base.json --train-end 2023-12-31
+{"files": 1, "instruments": 1, "reports": [{"source": "/tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/candles.csv", "input": 200, "invalid": 0, "duplicates": 0, "output": 200}]}
+
+$ python -m kit_v1.train --preset tiny --export-slim data.data_root=/tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/data data.timescales=1h data.Lc=16 data.Lh=4 data.trunc_min=4 model.inst_vocab=8192 train.global_batch=2 train.micro_batch=2 train.total_steps=3 train.val_every=0 train.ckpt_every=0 train.out_dir=/tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/scratch
+step=1 loss=2.3245318 features=[0.5584035515785217, 1.6958563327789307, 3.2270541191101074, 3.2642407417297363, 2.8771040439605713] lr=4e-05 grad_norm=7.4916
+step=2 loss=2.1827165 features=[1.4108972549438477, 1.9898122549057007, 2.6068732738494873, 3.816732883453369, 1.0892667770385742] lr=6e-05 grad_norm=7.1236
+step=3 loss=2.4633791 features=[0.5096848011016846, 1.3941055536270142, 2.628324270248413, 4.647377967834473, 3.1374027729034424] lr=8e-05 grad_norm=9.5
+
+$ python -m kit_v1.train --preset tiny --init-from /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/scratch/inference.pt --export-slim data.data_root=/tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/data data.timescales=1h data.Lc=16 data.Lh=4 data.trunc_min=4 model.inst_vocab=8192 train.global_batch=2 train.micro_batch=2 train.total_steps=3 train.val_every=0 train.ckpt_every=0 train.out_dir=/tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/full
+step=1 loss=2.3245297 features=[0.5584030151367188, 1.6958551406860352, 3.227050542831421, 3.2642369270324707, 2.877102851867676] lr=4e-05 grad_norm=7.4916
+step=2 loss=2.1827126 features=[1.4108984470367432, 1.9898117780685425, 2.6068620681762695, 3.8167214393615723, 1.0892693996429443] lr=6e-05 grad_norm=7.1301
+step=3 loss=2.4633570 features=[0.5096850991249084, 1.3941115140914917, 2.6282670497894287, 4.647322654724121, 3.1373987197875977] lr=8e-05 grad_norm=9.5088
+
+$ python -m kit_v1.train --preset tiny --init-from /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/scratch/inference.pt --export-slim --lora-rank 4 data.data_root=/tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/data data.timescales=1h data.Lc=16 data.Lh=4 data.trunc_min=4 model.inst_vocab=8192 train.global_batch=2 train.micro_batch=2 train.total_steps=3 train.val_every=0 train.ckpt_every=0 train.out_dir=/tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/lora
+step=1 loss=2.3245297 features=[0.5584030151367188, 1.6958551406860352, 3.227050542831421, 3.2642369270324707, 2.877102851867676] lr=4e-05 grad_norm=8.3256e-15
+step=2 loss=2.1834678 features=[1.410335898399353, 1.9899823665618896, 2.6090188026428223, 3.819065809249878, 1.0889359712600708] lr=6e-05 grad_norm=1.1646e-14
+step=3 loss=2.4672539 features=[0.5098276138305664, 1.3920331001281738, 2.636850595474243, 4.6582489013671875, 3.1393094062805176] lr=8e-05 grad_norm=1.3762e-14
+
+$ python -m kit_v1.infer.live --ckpt /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/lora/inference.pt --data-root /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/data --symbol BTCUSDT --market crypto --scale 1h --paths 2 --steps 2 --out /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/live
+[info] loaded EMA weights (step=3)
+live forecast BTCUSDT 1h: /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/live/BTCUSDT_1h_live.npz
+
+$ python eval/infer_for_pred.py --ckpt /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/scratch/inference.pt --data-root /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/data --market crypto --live --case BTCUSDT,1h,latest --paths 2 --steps 2 --out /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/eval_live --no-plot
+[info] loaded EMA weights (step=3)
+live forecast BTCUSDT 1h: /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/eval_live/BTCUSDT_1h_live.npz
+
+$ python eval/infer_for_eval.py --ckpt /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/scratch/inference.pt --data-root /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/data --market crypto --scales 1h --val-lo 2023-01-03 --val-hi 2023-01-07 --max-anchors 1 --max-inst 1 --paths 2 --steps 2 --out /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/evaluation
+[info] loaded EMA weights (step=3)
+device=cpu inst=1 K=2 steps=2 chunk=16 ckpt=inference.pt val=2023-01-03..2023-01-07
+  1h  Lc=16 Lh=4 anchors 1 (stride=1d)
+1 anchor jobs in total, 0 done, 1 to run
+load 1h keep_bars=1464 codes=1
+[1/1] 1h 2023-01-03 n=1 0.0s  ran 1/1 ETA 0h00m
+
+Inference done, results in /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/evaluation/raw, took 0h00m
+Next: python eval/cal_metrics.py --results /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/evaluation
+
+$ python eval/cal_single_metrics.py /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/evaluation/raw/1h/1h_20230103_k2_s2.npz --symbol BTCUSDT --out /tmp/pytest-of-user/pytest-14/test_prepare_scratch_full_lora0/single.json
+{
+  "n": 1,
+  "direction_accuracy": 0.0,
+  "always_up": 1.0,
+  "always_down": 0.0,
+  "return_correlation": null,
+  "volatility_correlation": null,
+  "terminal_crps": 0.004591064098349307,
+  "bar_crps": 0.001220953256051871,
+  "coverage_q05_q95": 0.0,
+  "bar_coverage_q05_q95": 0.5,
+  "coverage_q25_q75": 0.0,
+  "bar_coverage_q25_q75": 0.5,
+  "pinball_q05": 0.00025324946000182535,
+  "bar_pinball_q05": 0.00010652320603185217,
+  "pinball_q25": 0.0012323955070314696,
+  "bar_pinball_q25": 0.00042812899073396693,
+  "pinball_q50": 0.0023801615316187963,
+  "bar_pinball_q50": 0.0005950403829046991,
+  "pinball_q75": 0.00344329807376198,
+  "bar_pinball_q75": 0.0007127335425138881,
+  "pinball_q95": 0.004232874080116744,
+  "bar_pinball_q95": 0.0007222585635281576
+}
+
+PASSED
+
+============================== 3 passed in 20.37s ==============================

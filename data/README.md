@@ -19,11 +19,12 @@ data/
 ```
 
 Each `.parquet` file contains OHLCV candlestick data for one stock at one timescale, with columns:
-- Open
-- High
-- Low
-- Close
-- Volume
+- `datetime`: tz-naive datetime64[ns], market-local bar-close timestamp
+- `open`, `high`, `low`, `close`: positive float64 prices with legal candle geometry
+- `volume`: nonnegative float64
+
+For custom data preparation, frozen pretrained IDs/stats, and timezone conversion,
+see [the data/training guide](../kit_v1/train/README.md).
 
 ### Timescales
 
